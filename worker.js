@@ -2,6 +2,11 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
 
+    // Redirect plural /projects or /projects.html to canonical /project.html
+    if (url.pathname === "/projects.html" || url.pathname === "/projects") {
+      return Response.redirect(`${url.origin}/project.html`, 301);
+    }
+
     // Route only the contact API endpoint through the Worker
     if (url.pathname === "/api/contact") {
       const corsHeaders = {
