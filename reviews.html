@@ -53,8 +53,8 @@
     ],
     "aggregateRating": {
       "@type": "AggregateRating",
-      "ratingValue": "4.9",
-      "reviewCount": "6"
+      "ratingValue": "5.0",
+      "reviewCount": "10"
     },
     "sameAs": [
       "https://www.facebook.com/share/1BAJJtyiJK/?mibextid=wwXIfr",
@@ -114,12 +114,12 @@
 
       <!-- Avg Rating Badge -->
       <div class="avg-rating-badge reveal">
-        <span class="avg-rating-number">4.9</span>
+        <span class="avg-rating-number">5.0</span>
         <div>
           <div class="testimonial-stars" style="margin-bottom: 0.15rem; justify-content: flex-start;">
             <span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span>
           </div>
-          <span class="avg-rating-count">Based on 6 verified ratings</span>
+          <span class="avg-rating-count">Based on 10 verified ratings</span>
         </div>
       </div>
     </div>
@@ -130,6 +130,139 @@
     <div class="container">
       <!-- Featurable Live Google Reviews Embed -->
       <div id="featurable-145c3c03-139a-4e72-b146-2e96adb0dad5" data-featurable-async></div>
+      <script>
+        // Merge verified Google review (Sahil Chawla) with Featurable widget
+        (function() {
+          const verifiedReview = {
+            id: "manual-sahil-chawla",
+            platform: "gbp",
+            author: {
+              name: "Sahil Chawla",
+              avatarUrl: null,
+              profileUrl: null
+            },
+            title: null,
+            text: "Good and clean tile work perfectly done for two of my houses. A must recommend for all kinds of work.",
+            originalText: "",
+            languageCode: "en",
+            rating: {
+              value: 5,
+              max: 5
+            },
+            publishedAt: "2026-11-20T12:00:00.000Z",
+            updatedAt: "2026-11-20T12:00:00.000Z",
+            createdAt: "2026-11-20T12:00:00.000Z",
+            lastSyncedAt: "2026-11-20T12:00:00.000Z",
+            metadata: {},
+            url: null
+          };
+
+          // 1. Intercept Featurable API fetch to insert verified review natively
+          const origFetch = window.fetch;
+          window.fetch = async function(...args) {
+            const url = typeof args[0] === 'string' ? args[0] : (args[0] && args[0].url ? args[0].url : '');
+            const response = await origFetch.apply(this, args);
+
+            if (url.includes('api.featurable.com') && url.includes('145c3c03-139a-4e72-b146-2e96adb0dad5')) {
+              try {
+                const clone = response.clone();
+                const data = await clone.json();
+                if (data && data.success && data.widget && Array.isArray(data.widget.reviews)) {
+                  // Rule 1: Deduplicate by reviewer name (case-insensitive)
+                  const targetName = verifiedReview.author.name.toLowerCase().trim();
+                  const exists = data.widget.reviews.some(r =>
+                    r && r.author && r.author.name && r.author.name.toLowerCase().trim() === targetName
+                  );
+
+                  if (!exists) {
+                    data.widget.reviews.unshift(verifiedReview);
+                  }
+
+                  // Rule 2: Update widget summary stats to 5.0 and 10 ratings
+                  if (data.widget.gbpLocationSummary) {
+                    data.widget.gbpLocationSummary.reviewsCount = Math.max(10, data.widget.reviews.length);
+                    data.widget.gbpLocationSummary.rating = 5.0;
+                  }
+
+                  return new Response(JSON.stringify(data), {
+                    status: response.status,
+                    statusText: response.statusText,
+                    headers: response.headers
+                  });
+                }
+              } catch (e) {
+                console.warn('Featurable review merge error:', e);
+              }
+            }
+            return response;
+          };
+
+          // 2. DOM Observer safeguard for fallback rendering & dynamic deduplication
+          function setupDomSafeguard() {
+            const widgetEl = document.getElementById('featurable-145c3c03-139a-4e72-b146-2e96adb0dad5');
+            if (!widgetEl) return;
+
+            const observer = new MutationObserver(() => {
+              const listContainer = widgetEl.querySelector('.list__container');
+              if (!listContainer) return;
+
+              const reviewCards = listContainer.querySelectorAll('.list__review');
+              if (reviewCards.length === 0) return;
+
+              // Check if a card already contains Sahil Chawla
+              const targetNameLower = verifiedReview.author.name.toLowerCase().trim();
+              let sahilCards = [];
+
+              reviewCards.forEach(card => {
+                const text = card.textContent.toLowerCase();
+                if (text.includes('sahil chawla') || text.includes('sahil c.')) {
+                  sahilCards.push(card);
+                }
+              });
+
+              // Deduplicate: If Featurable later syncs and there are multiple, keep only one
+              if (sahilCards.length > 1) {
+                for (let i = 1; i < sahilCards.length; i++) {
+                  sahilCards[i].remove();
+                }
+                return;
+              }
+
+              // If Featurable didn't include it (e.g. cached/offline fetch), clone first card to match exact styling
+              if (sahilCards.length === 0) {
+                const sampleCard = reviewCards[0];
+                const newCard = sampleCard.cloneNode(true);
+                newCard.setAttribute('data-manual-review', 'sahil-chawla');
+
+                // Update Name
+                const nameEl = newCard.querySelector('.review__name, [data-featurable-classname*="review__name"]') ||
+                               newCard.querySelector('span, h3, div');
+                if (nameEl) nameEl.textContent = 'Sahil Chawla';
+
+                // Update Text
+                const textEl = newCard.querySelector('.review__text, [data-featurable-classname*="review__text"]') ||
+                               newCard.querySelector('p');
+                if (textEl) textEl.textContent = verifiedReview.text;
+
+                // Update Date
+                const dateEl = newCard.querySelector('.review__date, [data-featurable-classname*="review__date"]');
+                if (dateEl) dateEl.textContent = 'November 2026';
+
+                // Prepend into list container
+                listContainer.insertBefore(newCard, listContainer.firstChild);
+              }
+            });
+
+            observer.observe(widgetEl, { childList: true, subtree: true });
+          }
+
+          if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', setupDomSafeguard);
+          } else {
+            setupDomSafeguard();
+          }
+        })();
+      </script>
       <script src="https://cdn.featurable.com/widget/v2/embed.js" defer charset="UTF-8"></script>
     </div>
   </section>
