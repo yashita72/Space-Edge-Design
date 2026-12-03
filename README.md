@@ -2,40 +2,42 @@
 
 **Live Website:** [spaceedgedesign.live](https://spaceedgedesign.live/)
 
-A production, responsive business website engineered and deployed for **Space Edge Design**, a home interior design studio based in Vasundhara, Ghaziabad, serving residential clients across Delhi NCR.
+A production, responsive business website designed, engineered, and deployed for **Space Edge Design** — an interior design and architectural consultancy serving residential clients across Vasundhara, Indirapuram, Ghaziabad, Noida, and Delhi NCR.
 
 ---
 
-## Overview & Key Features
+## Visual Preview
 
-- **Service Portfolio & Offerings:** Dedicated sections showcasing Complete Home Interiors, Modular Kitchens, Living Rooms, Bedrooms, Wardrobes, False Ceilings, and TV Units.
-- **Interactive Kitchen Cost Estimator:** Built-in prompt and flow enabling homeowners to calculate modular kitchen interior estimates quickly.
-- **Consultation & Lead Capture System:** Structured *"Talk to a Design Consultant"* booking form with service selection, city input, and validation for customized layout blueprints and quotes.
-- **Trust & Social Proof:** Highlights client reviews, completed project galleries, and modular unit warranty offerings.
-- **Responsive Navigation & Mobile UX:** Clean multi-section layout (`Home`, `About`, `Projects`, `Reviews`, `Gallery`, `Contact`) with mobile drawer support and fast static asset delivery.
+<p align="center">
+  <img src="./assets/screenshots/hero-brand.jpg" alt="Space Edge Design Brand Banner" width="48%" />
+  <img src="./assets/screenshots/hero-warranty.jpg" alt="Lifetime Warranty Hero Slide" width="48%" />
+</p>
+<p align="center">
+  <img src="./assets/screenshots/consultation-form.png" alt="Consultation Lead Capture Form" width="75%" />
+</p>
+
+---
+
+## Key Features & UI Highlights
+
+- **Interactive Hero Carousel:** Multi-slide hero banner featuring brand identity (*"Interiors That Inspire"*), India's first lifetime modular warranty highlight, and direct consultation CTAs.
+- **Service Offerings & Portfolio:** Dedicated navigation (`Home`, `About`, `Projects`, `Reviews`, `Gallery`, `Contact`) covering Complete Home Interiors, Modular Kitchens, Living Rooms, Bedrooms, Wardrobes, False Ceilings, and TV Units.
+- **Interactive Kitchen Cost Estimator:** Guided estimation workflow helping homeowners calculate modular kitchen interior budgets.
+- **Consultation & Lead Capture Form:** Clean *"Talk to a Design Consultant"* card capturing Full Name, Phone Number (`+91`), Email, City, Service Category, and custom project notes for 2BHK/3BHK layout blueprints.
+- **Instant Conversion Channels:** Persistent floating WhatsApp quick-chat button and header/hero **Book Free Consultation** CTAs.
+- **Local SEO & Responsive Architecture:** Optimized metadata for Delhi NCR interior searches, custom crimson-red & white design system, and mobile-first responsive layouts.
 
 ---
 
 ## Tech Stack
 
-- **Frontend:** HTML5, CSS3, Vanilla JavaScript
-- **UI/UX:** Responsive Grid & Flexbox Layouts, Interactive Carousel/Hero Banner, Consultation Lead Form
+- **Frontend:** HTML5, CSS3 (Custom Responsive Grid & Flexbox), Vanilla JavaScript
+- **UI/UX & Integrations:** Interactive Hero Slider, WhatsApp Business Quick-Chat Widget, Lead Capture Form Validation
 - **Deployment & Domain:** Custom `.live` domain (`spaceedgedesign.live`) with HTTPS/SSL
 
 ---
 
-## Sections Architecture
-
-1. **Hero & Highlights:** Brand showcase, lifetime modular warranty callout, and quick-access consultation CTAs.
-2. **Kitchen Cost Calculator Prompt:** Direct conversion funnel for modular kitchen pricing inquiries.
-3. **Projects & Visual Gallery:** Curated showcase of residential interior executions.
-4. **Client Reviews:** Verified homeowner feedback and ratings.
-5. **Consultation Booking Form:** Captures Full Name, Phone Number, Email, City, Service Category, and custom project requirements.
-6. **Studio Contact & Location:** Direct studio address (Sector-11, Vasundhara, Ghaziabad), phone, and email integration.
-
----
-
-## Local Development
+## Local Setup
 
 1. Clone the repository:
    ```bash
